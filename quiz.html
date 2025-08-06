@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Quiz Maker</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <header>
+    <h1>🌟 Online Quiz Maker</h1>
+  </header>
+  <nav>
+    <button onclick="showSection('createQuiz')">Create Quiz</button>
+    <button onclick="showSection('takeQuiz')">Take Quiz</button>
+    <button onclick="showSection('adminPanel')">Admin Panel</button>
+  </nav>
+
+  <div class="container">
+    <!-- Create Quiz -->
+    <section id="createQuiz" class="hidden">
+      <div class="card">
+        <h2>Create a New Quiz</h2>
+        <input type="text" id="quizTitle" placeholder="Quiz Title">
+        <input type="number" id="quizTime" placeholder="Time limit (seconds)">
+        <div id="questionsContainer"></div>
+        <button onclick="addQuestion()">➕ Add Question</button>
+        <button onclick="saveQuiz()">💾 Save Quiz</button>
+      </div>
+    </section>
+
+    <!-- Take Quiz -->
+    <section id="takeQuiz" class="hidden">
+      <div class="card">
+        <h2>Select a Quiz to Take</h2>
+        <ul id="quizSelectList"></ul>
+        <div id="quizBox" class="hidden">
+          <div class="timer" id="timerBox"></div>
+          <div id="quizQuestion"></div>
+          <button onclick="prevQuestion()">⬅️ Previous</button>
+          <button onclick="nextQuestion()">➡️ Next</button>
+          <button onclick="submitQuiz()">✅ Submit</button>
+          <div id="quizResult" class="result hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="adminPanel" class="hidden">
+      <div class="card">
+        <h2>Admin Panel</h2>
+        <ul class="quiz-list" id="adminQuizList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
